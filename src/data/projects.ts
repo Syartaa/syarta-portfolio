@@ -63,12 +63,12 @@ export const featuredProjects: FeaturedProject[] = [
     title: 'Bookify',
     subtitle: 'Library management system',
     description:
-      'A full-stack system for running a library: browse and search the catalogue, borrow and return books, with secure sign-in for members and staff.',
+      'A library system where members search a public catalog, reserve a copy, and borrow or return it, while staff track overdue loans and fines.',
     bullets: [
-      'React interface for browsing and search',
-      'Node.js REST API',
-      'MySQL for books, members and loans',
-      'JWT-based authentication',
+      'Public catalog with search',
+      'Holds, loans, renewals, and late fines',
+      'Admin dashboard for overdue books and messages',
+      'React, Node.js, MySQL, and JWT sign-in',
     ],
     tags: ['React', 'Node.js', 'MySQL', 'JWT'],
     image: '/projects/bookify.png',
