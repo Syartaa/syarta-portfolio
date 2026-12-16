@@ -287,17 +287,22 @@ a {
 }
 
 .browser-back {
-  top: 12px;
+  top: 0;
   left: 0;
   transform: rotate(-6deg);
 }
 
 .browser-front {
   right: 0;
-  bottom: 8px;
-  width: 74%;
+  bottom: 0;
+  width: 70%;
   z-index: 1;
   transform: rotate(4deg);
+}
+
+.browser-back .image-placeholder {
+  place-items: start center;
+  padding-top: 36px;
 }
 
 .section {
