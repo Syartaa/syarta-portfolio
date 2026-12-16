@@ -226,16 +226,17 @@ a {
 }
 
 .hero-visual {
-  position: relative;
-  min-height: 460px;
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding: 12px 8px 20px;
 }
 
 .browser {
   margin: 0;
   background: var(--white);
   color: var(--text);
-  border-radius: 18px;
-  overflow: hidden;
+  border-radius: 18px 18px 0 0;
   box-shadow: var(--shadow);
 }
 
@@ -259,11 +260,15 @@ a {
   min-height: 180px;
 }
 
-.browser-body img,
+.browser-body img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 .image-placeholder {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
 }
 
 .image-placeholder {
@@ -282,22 +287,15 @@ a {
 
 .browser-back,
 .browser-front {
-  position: absolute;
-  width: 78%;
+  width: 100%;
 }
 
 .browser-back {
-  top: 0;
-  left: 0;
-  transform: rotate(-6deg);
+  transform: rotate(-2.5deg);
 }
 
 .browser-front {
-  right: 0;
-  bottom: 0;
-  width: 70%;
-  z-index: 1;
-  transform: rotate(4deg);
+  transform: rotate(2.5deg);
 }
 
 .browser-back .image-placeholder {
@@ -310,7 +308,10 @@ a {
 }
 
 .section-muted {
-  background: var(--section);
+  background: #f7f6f9;
+  border-radius: 40px;
+  padding: 72px 64px;
+  margin-block: 28px;
 }
 
 .section-heading {
@@ -426,8 +427,8 @@ a {
 .build-card {
   background: var(--white);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 16px 22px;
+  border-radius: 28px;
+  padding: 28px 28px 26px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -435,12 +436,6 @@ a {
 
 .build-card:hover {
   border-color: #cfcde0;
-}
-
-.build-shot {
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--tint);
 }
 
 .kind {
@@ -543,7 +538,7 @@ a {
   }
 
   .hero-visual {
-    min-height: 380px;
+    padding-inline: 4px;
   }
 
   .build-grid {
@@ -600,13 +595,9 @@ a {
     padding: 8px 4px;
   }
 
-  .hero-visual {
-    min-height: 300px;
-  }
-
   .browser-back,
   .browser-front {
-    width: 84%;
+    transform: none;
   }
 
   .build-grid {
@@ -615,6 +606,11 @@ a {
 
   .section {
     padding: 64px 0;
+  }
+
+  .section-muted {
+    border-radius: 28px;
+    padding: 36px 24px;
   }
 }
 

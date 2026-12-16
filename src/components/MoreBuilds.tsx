@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { moreBuilds, type BuildKind } from '../data/projects.ts'
-import { ProjectImage } from './ProjectImage.tsx'
 
 type Filter = 'all' | BuildKind
 
@@ -36,9 +35,6 @@ export function MoreBuilds() {
       <div className="build-grid">
         {visible.map((build) => (
           <article className="build-card" key={build.id}>
-            <div className="build-shot">
-              <ProjectImage src={build.image} name={build.title} />
-            </div>
             <p className="kind">{build.kind === 'mobile' ? 'Mobile app' : 'Web app'}</p>
             <h3>{build.title}</h3>
             <p>{build.description}</p>
