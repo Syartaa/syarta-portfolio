@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { moreBuilds, type BuildKind } from '../data/projects.ts'
+import { useReveal } from '../hooks/useReveal.ts'
 
 type Filter = 'all' | BuildKind
 
@@ -12,9 +13,15 @@ const filters: { id: Filter; label: string }[] = [
 export function MoreBuilds() {
   const [filter, setFilter] = useState<Filter>('all')
   const visible = moreBuilds.filter((build) => filter === 'all' || build.kind === filter)
+  const ref = useReveal<HTMLElement>()
 
   return (
-    <section className="section section-muted" id="more-builds" aria-labelledby="more-builds-heading">
+    <section
+      ref={ref}
+      className="section section-muted reveal"
+      id="more-builds"
+      aria-labelledby="more-builds-heading"
+    >
       <div className="section-heading">
         <h2 id="more-builds-heading">More builds</h2>
         <p>Smaller apps where I learned Flutter, Firebase, ASP.NET and PHP.</p>

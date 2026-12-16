@@ -1,8 +1,11 @@
 import { skillGroups } from '../data/skills.ts'
+import { useReveal } from '../hooks/useReveal.ts'
 
 export function About() {
+  const ref = useReveal<HTMLElement>()
+
   return (
-    <section className="section" id="about" aria-labelledby="about-heading">
+    <section className="section reveal" id="about" aria-labelledby="about-heading" ref={ref}>
       <div className="about-grid">
         <div>
           <h2 id="about-heading">About me</h2>
@@ -18,7 +21,7 @@ export function About() {
         </div>
         <div className="skill-groups">
           {skillGroups.map((group) => (
-            <div key={group.title}>
+            <div className="skill-group" key={group.title}>
               <h3>{group.title}</h3>
               <ul className="tags" aria-label={group.title}>
                 {group.skills.map((skill) => (

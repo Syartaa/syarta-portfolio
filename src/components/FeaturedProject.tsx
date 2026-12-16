@@ -1,4 +1,5 @@
 import type { FeaturedProject as FeaturedProjectData } from '../data/projects.ts'
+import { useReveal } from '../hooks/useReveal.ts'
 import { BrowserFrame } from './BrowserFrame.tsx'
 import { ProjectImage } from './ProjectImage.tsx'
 
@@ -10,9 +11,13 @@ type FeaturedProjectProps = {
 
 export function FeaturedProject({ project, index, total }: FeaturedProjectProps) {
   const reversed = index % 2 === 1
+  const ref = useReveal<HTMLElement>()
 
   return (
-    <article className={reversed ? 'featured-row is-reversed' : 'featured-row'}>
+    <article
+      ref={ref}
+      className={reversed ? 'featured-row is-reversed reveal' : 'featured-row reveal'}
+    >
       <div className="shot-panel">
         <BrowserFrame label={`${project.title} screenshot`}>
           <ProjectImage src={project.image} name={project.title} />

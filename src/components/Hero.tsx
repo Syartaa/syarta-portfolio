@@ -1,10 +1,13 @@
 import { BrowserFrame } from './BrowserFrame.tsx'
 import { ProjectImage } from './ProjectImage.tsx'
+import { useReveal } from '../hooks/useReveal.ts'
 
 export function Hero() {
+  const copyRef = useReveal<HTMLDivElement>()
+
   return (
     <section className="hero" aria-labelledby="hero-heading">
-      <div className="hero-copy">
+      <div className="hero-copy reveal" ref={copyRef}>
         <p className="eyebrow">Hi, I'm Syarta, a full-stack developer in Prishtina.</p>
         <h1 id="hero-heading">I build things to understand how they work.</h1>
         <p className="lede">
@@ -26,12 +29,16 @@ export function Hero() {
         </div>
       </div>
       <div className="hero-visual">
-        <BrowserFrame className="browser-back" label="ClaimLens preview">
-          <ProjectImage src="/projects/claimlens.png" name="ClaimLens" />
-        </BrowserFrame>
-        <BrowserFrame className="browser-front" label="Sales QA preview">
-          <ProjectImage src="/projects/sales-qa.png" name="Sales QA Platform" />
-        </BrowserFrame>
+        <div className="float float-back">
+          <BrowserFrame className="browser-back" label="ClaimLens preview">
+            <ProjectImage src="/projects/claimlens.png" name="ClaimLens" />
+          </BrowserFrame>
+        </div>
+        <div className="float float-front">
+          <BrowserFrame className="browser-front" label="Sales QA preview">
+            <ProjectImage src="/projects/sales-qa.png" name="Sales QA Platform" />
+          </BrowserFrame>
+        </div>
       </div>
     </section>
   )

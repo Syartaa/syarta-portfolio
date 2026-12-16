@@ -1,4 +1,5 @@
 import { About } from './components/About.tsx'
+import { BackToTop } from './components/BackToTop.tsx'
 import { Contact } from './components/Contact.tsx'
 import { FeaturedProject } from './components/FeaturedProject.tsx'
 import { Hero } from './components/Hero.tsx'
@@ -34,6 +35,7 @@ export default function App() {
         <About />
       </main>
       <Contact />
+      <BackToTop />
     </>
   )
 }

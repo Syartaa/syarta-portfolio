@@ -1,6 +1,10 @@
+import { useReveal } from '../hooks/useReveal.ts'
+
 export function Contact() {
+  const ref = useReveal<HTMLElement>()
+
   return (
-    <footer className="contact" id="contact">
+    <footer className="contact reveal" id="contact" ref={ref}>
       <div className="contact-inner">
         <h2>Have an idea or a role in mind?</h2>
         <p>I'm always happy to talk about projects, code and new opportunities.</p>
