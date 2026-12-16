@@ -29,8 +29,8 @@ export function Hero() {
         <BrowserFrame className="browser-back" label="ClaimLens preview">
           <ProjectImage src="/projects/claimlens.png" name="ClaimLens" />
         </BrowserFrame>
-        <BrowserFrame className="browser-front" label="Bookify preview">
-          <ProjectImage src="/projects/bookify.png" name="Bookify" />
+        <BrowserFrame className="browser-front" label="Sales QA preview">
+          <ProjectImage src="/projects/sales-qa.png" name="Sales QA Platform" />
         </BrowserFrame>
       </div>
     </section>
